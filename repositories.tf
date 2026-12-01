@@ -72,7 +72,7 @@ module "repo-ansible-switches" {
   description = "Ansible site for MOC/OCT switches"
 
   teams = {
-    "redhat" = "maintain"
+    "infra-workers" = "push"
   }
 
   labels = {
@@ -131,8 +131,8 @@ module "repo-everpure-moc" {
   name        = "everpure-moc"
   description = "Repo housing instructions and manifests for deploying and managing Pure storage resources in the MOC"
 
-  users = {
-    "DanNiESh" = "push"
+  teams = {
+    "storage-workers" = "push"
   }
 }
 
@@ -248,8 +248,8 @@ module "repo-moc-aws" {
   }
 
   teams = {
-    ops-collab       = "triage"
-    open-accelerator = "push"
+    ops-collab    = "triage"
+    infra-workers = "push"
   }
 }
 
@@ -265,8 +265,7 @@ module "repo-moc-infra-config" {
   description = "ArgoCD applications for the MOC-managed moc-infra OpenShift cluster"
 
   teams = {
-    "moc-openshift-people"     = "push"
-    "open-source-contributors" = "triage"
+    "infra-workers" = "push"
   }
 
   labels = {
@@ -362,7 +361,7 @@ module "repo-moc-issues" {
     "STR: MOC ALL - Ops Transition"          = { color = "be74d7", description = "Issues associated with Steam MOC ALL - Ops Transition" }
     "STR: MOC ALL - Pending Proj"            = { color = "0275dd", description = "Issues associated with Stream MOC ALL - Pending Proj" }
     "STR: MOC 2.0 - Compliance Auth"         = { color = "c24216", description = "Issues Associated with Stream MOC 2.0 - Compliance Auth" }
-    "STR: MOC ALL - Red Hat Licensing"       = { color = "c24216", description = "Issues Associated with Stream MOC ALL - Red Hat Licensing" }
+    "STR: MOC ALL - Red Hat Licensing"       = { color = "c24216", description = "Issues Associated with Stream MOC ALL - Red Hat Licensing" }
     "support-ticket"                         = { color = "006b75", description = "" }
     "Technical Debt"                         = { color = "b6ff32", description = "" }
     "techsquare"                             = { color = "d93f0b", description = "" }
@@ -487,7 +486,6 @@ module "repo-openshift-usage-scripts" {
 
   teams = {
     "open-source-contributors" = "triage"
-    "redhat"                   = "maintain"
   }
 
   labels = {
@@ -847,6 +845,28 @@ module "repo-ansible-stateful-switches" {
   name         = "ansible-stateful-switches"
   description  = "Stateful switches collection for ansible"
   homepage_url = "https://galaxy.ansible.com/ui/repo/published/cci_moc/stateful_switches/"
+
+  branch_protection = {
+    required_reviews       = 2
+    require_linear_history = true
+  }
+}
+
+module "repo-grafana-fips" {
+  source      = "./modules/common_repository"
+  name        = "grafana-fips"
+  description = "FIPS enabled grafana"
+
+  branch_protection = {
+    required_reviews       = 2
+    require_linear_history = true
+  }
+}
+
+module "repo-tlshd-container-image" {
+  source      = "./modules/common_repository"
+  name        = "tlshd-container-image"
+  description = "Builds an image for running tlshd on OpenShift in order to enable NFS-over-TLS"
 
   branch_protection = {
     required_reviews       = 2
