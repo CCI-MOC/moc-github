@@ -248,8 +248,8 @@ module "repo-moc-aws" {
   }
 
   teams = {
-    ops-collab    = "triage"
-    infra-workers = "push"
+    ops-collab  = "triage"
+    aws-workers = "push"
   }
 }
 
