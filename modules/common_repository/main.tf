@@ -178,6 +178,30 @@ resource "github_repository_ruleset" "this" {
   }
 }
 
+# Separate from the ruleset above because that one lets admins bypass it.
+# This ruleset has no bypass actors, so nobody (including org and repo
+# admins) can force push to or delete the default branch.
+resource "github_repository_ruleset" "no_force_push" {
+  count = var.branch_protection != null && var.visibility == "public" && !var.archived ? 1 : 0
+
+  name        = "default-branch-no-force-push"
+  repository  = github_repository.this.name
+  target      = "branch"
+  enforcement = "active"
+
+  conditions {
+    ref_name {
+      include = ["~DEFAULT_BRANCH"]
+      exclude = []
+    }
+  }
+
+  rules {
+    non_fast_forward = true
+    deletion         = true
+  }
+}
+
 moved {
   from = github_issue_labels.this
   to   = github_issue_labels.this[0]
