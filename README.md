@@ -93,3 +93,7 @@ username,role
 ```
 
 Where `username` is the member name, and `role` is either `member` or `maintainer`. Note that an organization owner must always have `maintainer` membership in teams (otherwise there will be noise every time we run `tofu plan` because GitHub will report membership as `maintainer` and `tofu` will attempt to change it to `member`).
+
+## Add or remove an organization member
+
+Organization membership is managed in [`members.csv`](members.csv) (`username,role`; `role` is `member` or `admin`). To add someone, add a line, open a PR, and merge after two approvals; the [Apply workflow](.github/workflows/apply.yaml) sends the invitation. Team membership is managed separately in [`team-members/`](team-members). For the full procedure, including removal, see [Adding and removing members of the CCI-MOC GitHub organization](https://github.com/CCI-MOC/ops-docs/tree/main/docs/2026-12-01-adding-github-org-members) in `ops-docs`.
