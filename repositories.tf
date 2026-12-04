@@ -71,6 +71,16 @@ module "repo-ansible-switches" {
   name        = "ansible-switches"
   description = "Ansible site for MOC/OCT switches"
 
+  branch_protection = {
+    required_reviews       = 1
+    require_linear_history = true
+    required_status_checks = [
+      "pre-commit",
+      "check-vlan-overlaps",
+      "check-duplicate-hosts",
+    ]
+  }
+
   teams = {
     "infra-workers" = "push"
   }
