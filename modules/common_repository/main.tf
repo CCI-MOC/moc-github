@@ -24,9 +24,12 @@ locals {
     var.labels
   )
 
-  default_teams = {
-    "ops-core" = "push"
-  }
+  default_teams = merge(
+    {
+      "ops-core" = "push"
+    },
+    var.visibility == "public" ? { "all-members" = "pull" } : {}
+  )
 
   all_teams = merge(local.default_teams, var.teams)
 }
