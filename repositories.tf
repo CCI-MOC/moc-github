@@ -778,6 +778,15 @@ module "repo-moc-services-config" {
   teams = {
     "open-accelerator" = "push"
   }
+
+  branch_protection = {
+    required_reviews = 2
+    required_status_checks = [
+      "pre-commit",
+      "kustomize-build",
+    ]
+    require_linear_history = true
+  }
 }
 
 module "repo-coldfront-moc" {
