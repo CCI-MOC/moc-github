@@ -24,7 +24,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TF_CLI_ARGS: "-no-color"
-      TF_CLI_ARGS_plan: "-lock=false"
       TF_IN_AUTOMATION: "true"
     steps:
       - uses: actions/checkout@v7
@@ -49,4 +48,4 @@ jobs:
 
       - name: TF Plan
         run: |
-          tofu plan
+          tofu plan -lock=false -refresh=false

@@ -2,8 +2,6 @@ name: Apply
 
 on:
   workflow_dispatch:
-  # schedule:
-  #   - cron: "17 */4 * * *"
   push:
     paths:
       - "**/*.tf"
@@ -59,4 +57,4 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ steps.generate-token.outputs.token }}
         run: |
-          tofu apply -concise -auto-approve
+          tofu apply -concise -auto-approve -refresh=false
