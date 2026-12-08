@@ -1,6 +1,6 @@
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: check-merge-conflict
@@ -12,7 +12,7 @@ repos:
       - id: detect-private-key
 
   - repo: https://github.com/adrienverge/yamllint.git
-    rev: v1.35.1
+    rev: v1.38.0
     hooks:
       - id: yamllint
         files: \.(yaml|yml)$
@@ -26,7 +26,14 @@ repos:
         name: tofu-fmt
         language: script
         files: \.tf$
-        entry: ./scripts/tofu-local-hook.sh
+        entry: ./scripts/tofu-fmt.sh
+
+      - id: tofu-validate
+        pass_filenames: false
+        name: tofu-validate
+        language: script
+        files: \.tf$
+        entry: ./scripts/tofu-validate.sh
 
       - id: check-csv
         name: check-csv

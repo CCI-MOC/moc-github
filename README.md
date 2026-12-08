@@ -35,7 +35,9 @@ This repository includes the following OpenTofu modules:
 
 The `common_repository` module is used to manage all repositories. It provides a consistent mechanism for creating the repository, applying a common set of labels, setting up user and team collaborators, creating branch protection rules, and managing other per-repository configuration.
 
-## Create a repository
+## Cookbook
+
+### Create a repository
 
 Repository configurations live in [`repositories.tf'](repositories.tf). The simplest repository configuration will look like this:
 
@@ -71,7 +73,7 @@ module "repo-moc-keycloak" {
 }
 ```
 
-## Create a team
+### Create a team
 
 To create team, add a new entry to [`teams.csv`](teams.csv). Each line consists of four fields:
 
@@ -94,6 +96,24 @@ username,role
 
 Where `username` is the member name, and `role` is either `member` or `maintainer`. Note that an organization owner must always have `maintainer` membership in teams (otherwise there will be noise every time we run `tofu plan` because GitHub will report membership as `maintainer` and `tofu` will attempt to change it to `member`).
 
-## Add or remove an organization member
+### Add or remove an organization member
 
 Organization membership is managed in [`members.csv`](members.csv) (`username,role`; `role` is `member` or `admin`). To add someone, add a line, open a PR, and merge after two approvals; the [Apply workflow](.github/workflows/apply.yaml) sends the invitation. Team membership is managed separately in [`team-members/`](team-members). For the full procedure, including removal, see [Adding and removing members of the CCI-MOC GitHub organization](https://github.com/CCI-MOC/ops-docs/tree/main/docs/2026-12-01-adding-github-org-members) in `ops-docs`.
+
+## Contributing to this repository
+
+### Setting up pre-commit hooks
+
+If you will be contributing features or fixes to this repository, you will want to configure your local environment to automatically run the [pre-commit] checks before submitting a pull request:
+
+1. Install [pre-commit].
+
+    If you are running Fedora, you can `dnf install pre-commit`. Alternately, you can `pipx install pre-commit` if you have `pipx` available. See the [pre-commit] website for additional installation instructions.
+
+2. Activate the pre-commit hooks by running the following command inside this repository:
+
+    ```
+    pre-commit install
+    ```
+
+[pre-commit]: https://pre-commit.com/
