@@ -27,3 +27,9 @@ repos:
         language: script
         files: \.tf$
         entry: ./scripts/tofu-local-hook.sh
+
+      - id: check-csv
+        name: check-csv
+        language: script
+        files: \.csv$
+        entry: ./scripts/check-csv.py
