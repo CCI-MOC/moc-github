@@ -40,6 +40,7 @@ jobs:
         uses: opentofu/setup-opentofu@v2
         with:
           tofu_wrapper: false
+          tofu_version_file: .opentofu-version
 
       - name: TF init
         run: |

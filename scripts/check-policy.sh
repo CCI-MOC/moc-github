@@ -1,5 +1,17 @@
 #!/bin/bash
 
+set -eu -o pipefail
+
+REPO_ROOT=$(git rev-parse --show-toplevel) || {
+  echo "unable to determine repository root" >&2
+  exit 1
+}
+
+cd "$REPO_ROOT" || {
+  echo "unable to access repository at $REPO_ROOT" >&2
+  exit 1
+}
+
 tfplan=
 
 while getopts o: ch; do
@@ -10,7 +22,7 @@ while getopts o: ch; do
 done
 shift $((OPTIND - 1))
 
-if [[ -z $tfplan ]]; then
+if [[ -z "$tfplan" ]]; then
   tfplan=$(mktemp tfplanXXXXXX)
   tfplanjson="${tfplan}.json"
   files_to_clean+=("$tfplan" "$tfplanjson")

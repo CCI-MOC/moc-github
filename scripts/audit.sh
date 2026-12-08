@@ -1,6 +1,18 @@
 #!/bin/bash
 
+set -eu -o pipefail
+
 : "${GITHUB_ORG:=CCI-MOC}"
+
+REPO_ROOT=$(git rev-parse --show-toplevel) || {
+  echo "unable to determine repository root" >&2
+  exit 1
+}
+
+cd "$REPO_ROOT" || {
+  echo "unable to access repository at $REPO_ROOT" >&2
+  exit 1
+}
 
 log() {
   printf "[%s] %s\n" "$@"
