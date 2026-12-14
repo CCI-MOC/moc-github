@@ -164,7 +164,6 @@ module "repo-invoicing" {
   description = "Invoicing system for the NERC"
 
   teams = {
-    "moc-openshift-people"     = "triage"
     "open-source-contributors" = "triage"
   }
 
@@ -275,7 +274,12 @@ module "repo-moc-infra-config" {
   description = "ArgoCD applications for the MOC-managed moc-infra OpenShift cluster"
 
   teams = {
-    "infra-workers" = "push"
+    "infra-workers"    = "push"
+    "open-accelerator" = "push"
+  }
+
+  branch_protection = {
+    required_reviews = 1
   }
 
   labels = {
