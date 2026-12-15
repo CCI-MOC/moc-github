@@ -611,23 +611,11 @@ module "repo-ops-private" {
   name        = "ops-private"
   description = "Private operational documentation for the Mass Open Cloud"
   visibility  = "private"
-  has_wiki    = true
+  has_wiki    = false
 
   teams = {
-    "communications" = "triage"
-  }
-
-  labels = {
-    "AAA Test"            = { color = "e99695", description = "" }
-    "accepted"            = { color = "ededed", description = "" }
-    "added_post_planning" = { color = "ccff4c", description = "" }
-    "blocked"             = { color = "873719", description = "Include reason issue is blocked in the description" }
-    "Community Building"  = { color = "A1E35D", description = "Way to track Community/Team Building" }
-    "MOC 1.0"             = { color = "9f70a7", description = "" }
-    "MOC 2.0"             = { color = "ededed", description = "" }
-    "MOC 2.0?"            = { color = "5f2521", description = "" }
-    "Organized Training"  = { color = "402712", description = "Way to track organized training" }
-    "Self-training"       = { color = "D20FA8", description = "Way to track self-training" }
+    "ops-core"   = "push"
+    "ops-collab" = "pull"
   }
 }
 
