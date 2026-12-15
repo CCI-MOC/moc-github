@@ -1,0 +1,27 @@
+name: Apply (archived-repositories)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "archived-repositories/**/*.tf"
+      - "archived-repositories/**/*.tfvars"
+      - "archived-repositories/**/*.csv"
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  apply:
+    uses: ./.github/workflows/tofu-apply.yaml
+    secrets: inherit
+    with:
+      working-directory: "archived-repositories"
+      refresh: true

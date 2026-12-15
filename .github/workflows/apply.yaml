@@ -7,6 +7,7 @@ on:
       - "**/*.tf"
       - "**/*.tfvars"
       - "**/*.csv"
+      - "!archived-repositories/**"
     branches:
       - main
 
@@ -20,42 +21,7 @@ permissions:
 
 jobs:
   apply:
-    runs-on: ubuntu-latest
-    env:
-      TF_CLI_ARGS: "-no-color"
-      TF_IN_AUTOMATION: "true"
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Generate a token
-        id: generate-token
-        uses: actions/create-github-app-token@v3
-        with:
-          client-id: Iv23liMoEs2Rz8MBVfAe
-          private-key: ${{ secrets.CONFIG_APP_SECRET }}
-          owner: ${{ github.repository_owner }}
-
-      - uses: aws-actions/configure-aws-credentials@v6
-        with:
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          aws-region: us-east-1
-
-      - name: Setup OpenTofu
-        uses: opentofu/setup-opentofu@v2
-        with:
-          tofu_wrapper: false
-          tofu_version_file: .opentofu-version
-
-      - name: TF init
-        run: |
-          tofu init
-
-      - name: TF Validate
-        run: |
-          tofu validate
-
-      - name: TF Apply
-        env:
-          GITHUB_TOKEN: ${{ steps.generate-token.outputs.token }}
-        run: |
-          tofu apply -concise -auto-approve -refresh=false
+    uses: ./.github/workflows/tofu-apply.yaml
+    secrets: inherit
+    with:
+      working-directory: "."
