@@ -262,10 +262,12 @@ module "repo-moc-aws" {
   }
 }
 
-module "repo-moc-dns" {
-  source      = "./modules/common_repository"
-  name        = "moc-dns"
-  description = "DNS configuration for the Mass Open Cloud"
+removed {
+  from = module.repo-moc-dns
+
+  lifecycle {
+    destroy = false
+  }
 }
 
 module "repo-moc-infra-config" {
