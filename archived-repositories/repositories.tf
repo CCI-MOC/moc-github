@@ -1477,3 +1477,17 @@ resource "github_repository" "repo-al-folio" {
   archived     = true
   has_projects = false
 }
+
+resource "github_repository" "moc-dns" {
+  name         = "moc-dns"
+  description  = "DNS configuration for the Mass Open Cloud"
+  has_issues   = false
+  has_wiki     = false
+  archived     = true
+  has_projects = false
+}
+
+import {
+  to = github_repository.moc-dns
+  id = "moc-dns"
+}
