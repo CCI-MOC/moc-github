@@ -143,6 +143,7 @@ module "repo-everpure-moc" {
 
   teams = {
     "storage-workers" = "push"
+    "redhat"          = "triage"
   }
 }
 
