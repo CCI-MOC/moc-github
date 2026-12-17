@@ -886,3 +886,18 @@ module "repo-tlshd-container-image" {
     require_linear_history = true
   }
 }
+
+module "repo-ai-uat-harness" {
+  source      = "./modules/common_repository"
+  name        = "ai-uat-harness"
+  description = "Acceptance tests for AI platforms on OpenShift, written as Ansible playbooks."
+
+  users = {
+    "asanaullah" = "admin"
+  }
+
+  branch_protection = {
+    required_reviews       = 2
+    require_linear_history = true
+  }
+}
