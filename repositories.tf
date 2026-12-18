@@ -896,6 +896,10 @@ module "repo-ai-uat-harness" {
     "asanaullah" = "admin"
   }
 
+  teams = {
+    open-accelerator = "push"
+  }
+
   branch_protection = {
     required_reviews       = 2
     require_linear_history = true
